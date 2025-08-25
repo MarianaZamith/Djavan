@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Djavan - Portfólio Acessível</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="oswald">
+  <header>
+    <h1 class="titulo">Djavan: Música, Poesia & Emoção</h1>
+    <button id="acessibilidade-btn" class="acessibilidade-btn" aria-label="Abrir opções de acessibilidade">Acessibilidade</button>
+    <div id="acessibilidade-menu" class="acessibilidade-menu" aria-hidden="true">
+      <button id="claro-btn">Clarear tela</button>
+      <button id="escuro-btn">Escurecer tela</button>
+      <button id="aumentar-fonte-btn">Aumentar fonte</button>
+      <button id="diminuir-fonte-btn">Diminuir fonte</button>
+    </div>
+  </header>
+  <main>
+    <div class="foto-container">
+      <img src="foto autoral.jpg" alt="Djavan sentado em um banco em um show com fundo de luzes roxas e fumaça, de roupas beges claro, longas, cabelo de dreads curto, sapatos pretos, tocando violão e cantando." />
+    </div>
+    <section class="descricao">
+      <p id="texto-djavan">
+        Djavan é um cantor e compositor alagoano, famoso por misturar ritmos como samba, jazz e MPB em músicas poéticas e sofisticadas, sendo um dos grandes nomes da música brasileira desde os anos 1970.
+      </p>
+    </section>
+  </main>
+  <script>
+  // Troca de texto após 10 segundos
+  const textoDjavan = document.getElementById('texto-djavan');
+  setTimeout(() => {
+    textoDjavan.textContent =
+      "Eu gosto do Djavan porque ele mistura poesia e emoção nas músicas, criando letras profundas que falam de amor, sentimentos e da vida de um jeito único. Além disso, a forma como ele combina diferentes ritmos deixa as canções leves, sofisticadas e cheias de beleza, transmitindo paz e inspiração.";
+  }, 10000);
+
+  // Acessibilidade menu toggle
+  const acessibilidadeBtn = document.getElementById('acessibilidade-btn');
+  const acessibilidadeMenu = document.getElementById('acessibilidade-menu');
+  acessibilidadeBtn.addEventListener('click', () => {
+    const isHidden = acessibilidadeMenu.style.display !== 'flex';
+    acessibilidadeMenu.style.display = isHidden ? 'flex' : 'none';
+    acessibilidadeMenu.setAttribute('aria-hidden', !isHidden);
+  });
+
+  // Clarear/Escurecer tela
+  document.getElementById('claro-btn').addEventListener('click', () => {
+    document.body.classList.remove('escuro');
+    document.body.classList.add('claro');
+  });
+  document.getElementById('escuro-btn').addEventListener('click', () => {
+    document.body.classList.remove('claro');
+    document.body.classList.add('escuro');
+  });
+
+  // Aumentar/Diminuir fonte
+  let fontSize = 20;
+  function setFontSize(size) {
+    document.documentElement.style.fontSize = size + 'px';
+  }
+  document.getElementById('aumentar-fonte-btn').addEventListener('click', () => {
+    fontSize = Math.min(fontSize + 2, 40);
+    setFontSize(fontSize);
+  });
+  document.getElementById('diminuir-fonte-btn').addEventListener('click', () => {
+    fontSize = Math.max(fontSize - 2, 12);
+    setFontSize(fontSize);
+  });
+  setFontSize(fontSize);
+</script>
+</body>
+</html>

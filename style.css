@@ -1,0 +1,91 @@
+.oswald {
+  font-family: "Oswald", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  background: #fff;
+  color: #222;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+.titulo {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+  color: #1a237e;
+}
+
+.acessibilidade-btn {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin: 20px auto;
+  display: block;
+}
+
+.acessibilidade-menu {
+  display: none;
+  flex-direction: row;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.acessibilidade-menu button {
+  background: #e3f2fd;
+  color: #1976d2;
+  border: 1px solid #1976d2;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.foto-container {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0 20px 0;
+}
+
+.foto-container img {
+  max-width: 350px;
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+}
+
+.descricao {
+  background: #fff;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+/* Clarear/Escurecer tela */
+.claro {
+  background: #fff !important;
+  color: #222 !important;
+}
+.escuro {
+  background: #222 !important;
+  color: #fff !important;
+}
+.escuro .descricao {
+  background: #333 !important;
+  color: #fff !important;
+}
+.escuro .titulo {
+  color: #90caf9 !important;
+}
